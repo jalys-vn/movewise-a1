@@ -6,6 +6,10 @@
   <title>Récapitulatif · MoveWise</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="assets/recapitulatif.css">
+  <style>
+    .journey-meta-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; }
+    .journey-meta-row + .journey-meta-row { margin-top: 4px; }
+  </style>
   <script defer src="app.js"></script>
   <script defer src="assets/logo.js"></script>
   <script defer src="assets/recapitulatif.js"></script>
@@ -16,7 +20,10 @@
     <section class="card journey-summary" aria-labelledby="journey-title">
       <h2 id="journey-title">Votre voyage</h2>
       <p class="journey-route"><strong>Bordeaux Saint-Jean → Pornic</strong></p>
-      <p class="journey-meta muted">Jeudi 17 décembre 2026<br>5 h 15 · 1 correspondance<br>Aller simple · 1 voyageur</p>
+      <div class="journey-meta muted">
+        <div class="journey-meta-row"><time datetime="2026-12-17">Jeudi 17 décembre 2026</time><span>5 h 15</span></div>
+        <div class="journey-meta-row"><span>Aller simple · 1 voyageur</span><span>1 correspondance</span></div>
+      </div>
       <ol class="journey-timeline">
         <li class="journey-leg">
           <h3>Train · 3 h 25</h3>
