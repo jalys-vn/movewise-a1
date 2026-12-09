@@ -1,0 +1,13 @@
+main h1[tabindex='-1']:focus{outline:none}
+main nav ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;counter-reset:stage;padding:14px 0;background:#fff;border:1px solid #dce5dc;border-radius:16px}
+main nav ol li{counter-increment:stage;display:flex;align-items:center;justify-content:center;gap:10px;position:relative;min-width:0;padding:8px 12px;border:0;border-radius:0;color:#526058;font-size:.92rem}
+main nav ol li+li{border-inline-start:1px solid #dce5dc}
+main nav ol li::before{content:counter(stage);display:grid;place-items:center;flex:0 0 28px;height:28px;border-radius:50%;background:#edf1ed;color:#365344;font-weight:750}
+main nav ol li[aria-current='step']{background:#e8f2e9;color:#164a31;font-weight:750}
+main nav ol li[aria-current='step']::before{background:#175b3a;color:#fff}
+main nav ol li a{text-decoration:none;font-weight:700;border-radius:4px}
+main nav ol li a:hover{text-decoration:underline;text-underline-offset:3px}
+body[data-step='1'] main .actions a[href='index.html']{display:inline-flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid #b6c8ba;border-radius:12px;background:#fff;color:#185639;text-decoration:none;font-weight:700}
+body[data-step='1'] main .actions a[href='index.html']::before{content:'←'}
+body[data-step='1'] main .actions a[href='index.html']:hover{background:#e8f1e9}
+@media(max-width:600px){main nav ol li{flex-direction:column;text-align:center;padding:6px;gap:5px;font-size:.8rem}}
