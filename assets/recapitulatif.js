@@ -8,7 +8,9 @@
   const layout = document.createElement('style');
   layout.textContent = `.recap-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:24px 0; }
 .recap-heading h1 { margin:0; }
-.recap-heading .mw-back { margin-inline-start:auto; white-space:nowrap; }
+.recap-heading .mw-cancel { display:inline-flex; align-items:center; gap:8px; margin-inline-start:auto; padding:11px 16px; border:1px solid #e3b5b0; border-radius:12px; background:#fbe4e1; color:#8c2f28; font:inherit; font-weight:700; white-space:nowrap; cursor:pointer; }
+.recap-heading .mw-cancel:hover { background:#f6d0cb; }
+.recap-heading .mw-cancel svg { flex:none; }
 .recap .traveler-band dl { text-align:center; }
 @media (min-width:1200px) { .recap.recap-two-columns .traveler-band dl { grid-template-columns:repeat(4,minmax(0,1fr)); } }`;
   document.head.append(layout);
@@ -70,7 +72,7 @@
     const travelerTitle = traveler.querySelector('h2');
     if (travelerTitle) {
       travelerTitle.setAttribute('aria-label', 'Informations du voyageur');
-      travelerTitle.innerHTML = 'Informations<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#175b3a" stroke-width="1.7" style="display:block;margin-top:6px"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>';
+      travelerTitle.innerHTML = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#175b3a" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg><span>Informations</span>';
     }
     wrapper.classList.add('journey-column');
     recap.prepend(traveler);
@@ -84,9 +86,17 @@
       const bar = document.createElement('div');
       bar.className = 'recap-heading';
       h1.before(bar);
-      back.textContent = '← Retour';
-      back.setAttribute('aria-label', 'Retour au billet bus');
-      bar.append(h1, back);
+      const cancel = document.createElement('button');
+      cancel.type = 'button';
+      cancel.className = 'mw-cancel';
+      cancel.setAttribute('aria-label', 'Annuler et recommencer depuis le billet train');
+      cancel.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg><span>Annuler</span>';
+      cancel.addEventListener('click', () => {
+        try { sessionStorage.removeItem('movewise-a1-v1'); } catch {}
+        location.assign('index.html');
+      });
+      back.remove();
+      bar.append(h1, cancel);
       if (wasFocused) h1.focus({preventScroll:true});
     }
   }
