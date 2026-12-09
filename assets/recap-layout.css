@@ -1,0 +1,13 @@
+body[data-step='2'] main .recap.recap-two-columns { grid-template-columns: minmax(0, 1fr); }
+.recap .traveler-band { padding: 0 0 12px; border-bottom: 1px solid #dce5dc; }
+.recap .traveler-band h2 { margin: 0 0 8px; }
+.recap .traveler-band dl { margin: 0; gap: 8px 16px; }
+.recap .traveler-band dt { color: #506158; font-size: .875rem; }
+.recap .traveler-band dl > :last-child { grid-column: 1 / -1; }
+.recap .journey-column .actions { margin-top: 12px; }
+@media (min-width: 1200px) {
+  body[data-step='2'] main .recap.recap-two-columns { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .recap .traveler-band { grid-column: 1 / -1; }
+  .recap .traveler-band dl { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.5fr); }
+  .recap .traveler-band dl > :last-child { grid-column: auto; }
+}
