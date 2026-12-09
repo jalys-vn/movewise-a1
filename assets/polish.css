@@ -7,3 +7,20 @@ main .trip .mw-trip-meta { display: flex; flex-wrap: wrap; column-gap: 18px; row
 main .trip .mw-trip-meta > span { white-space: nowrap; }
 main label.option:has(input:checked) { background: transparent; }
 body[data-step='2'] .recap .price-summary .fare-group h3 { font-size: inherit; }
+
+@media (min-width: 640px) {
+  body:is([data-step='0'], [data-step='1']) main .trip:has(> .mw-trip-meta) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: baseline;
+    column-gap: .35rem;
+  }
+  body:is([data-step='0'], [data-step='1']) main .trip > .mw-trip-meta { display: contents; }
+  main .trip:has(> .mw-trip-meta) > strong { grid-area: 1 / 1; }
+  main .trip .mw-trip-meta > span { font-size: .9rem; }
+  main .trip .mw-trip-meta > span:nth-child(1) { grid-area: 2 / 1; }
+  main .trip .mw-trip-meta > span:nth-child(2) { grid-area: 1 / 2 / 2 / 4; justify-self: end; font-size: 1rem; font-weight: 700; color: #183229; }
+  main .trip .mw-trip-meta > span:nth-child(3) { grid-area: 2 / 2; }
+  main .trip .mw-trip-meta > span:nth-child(3)::after { content: ' ·'; }
+  main .trip .mw-trip-meta > span:nth-child(4) { grid-area: 2 / 3; }
+}
