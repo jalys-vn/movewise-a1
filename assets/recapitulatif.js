@@ -67,6 +67,11 @@
       if (field.textContent === 'Nom' && field.nextElementSibling) field.nextElementSibling.textContent = 'Montaigne';
     }
     traveler.classList.replace('card', 'traveler-band');
+    const travelerTitle = traveler.querySelector('h2');
+    if (travelerTitle) {
+      travelerTitle.setAttribute('aria-label', 'Informations du voyageur');
+      travelerTitle.innerHTML = 'Informations<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#175b3a" stroke-width="1.7" style="display:block;margin-top:6px"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>';
+    }
     wrapper.classList.add('journey-column');
     recap.prepend(traveler);
     price.after(wrapper);
