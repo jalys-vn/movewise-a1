@@ -32,6 +32,13 @@
       img.src = new URL(step === '0' ? 'sncf.svg' : 'flixbus.svg', base).href;
       eyebrow.after(img);
     }
+    const priceRow = [...document.querySelectorAll('main .grid .card:first-child .row')].find(row => !row.classList.contains('option') && row.firstElementChild?.textContent === 'Prix du billet');
+    if (priceRow && !priceRow.querySelector('.mw-price-note')) {
+      const note = document.createElement('small');
+      note.className = 'mw-price-note';
+      note.textContent = '(frais de service non inclus)';
+      priceRow.firstElementChild.append(note);
+    }
     const meta = document.querySelector('main .trip .muted');
     if (meta && !meta.classList.contains('mw-trip-meta')) {
       const items = meta.textContent.split(' · ').map(text => {
