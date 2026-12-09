@@ -1,3 +1,11 @@
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body > main { width: 100%; }
+body > .mw-footer { flex-grow: 1; }
 @media (min-width: 1200px) {
   body[data-step='2'] .recap {
     max-width: none;
@@ -6,7 +14,6 @@
     column-gap: 20px;
     align-items: start;
   }
-  body[data-step='2'] .recap .actions { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) {
   .mw-footer .mw-footer-grid { grid-template-columns: 120px repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; padding-block: 10px 8px; }
