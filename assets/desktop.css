@@ -8,3 +8,10 @@
   }
   body[data-step='2'] .recap .actions { grid-column: 1 / -1; }
 }
+@media (min-width: 1024px) {
+  .mw-footer .mw-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 48px; padding-block: 4px; }
+  .mw-footer .mw-footer-grid { display: block; padding: 0; }
+  .mw-footer .mw-footer-grid > div:not(:first-child) { display: none; }
+  .mw-footer .mw-logo { width: 76px; height: 40px; }
+  .mw-footer .mw-footer-bottom { border: 0; padding: 0; }
+}
