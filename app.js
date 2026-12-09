@@ -11,7 +11,7 @@ const main=document.querySelector('main');let state={};
 function load(){try{state=JSON.parse(sessionStorage.getItem(key))||{}}catch{state={}}}
 function save(){try{sessionStorage.setItem(key,JSON.stringify(state))}catch{}}
 const brand=`<img class="mw-logo" src="${logo}" alt="MoveWise">`;
-document.body.insertAdjacentHTML('afterbegin',`<header class="mw-header"><div class="mw-wrap mw-header-inner">${brand}<ul class="mw-header-items"><li>Voyager en train et en bus</li><li>Mes billets</li><li>Aide</li><li><span class="mw-account">Se connecter</span></li></ul></div></header>`);
+document.body.insertAdjacentHTML('afterbegin',`<header class="mw-header"><div class="mw-wrap mw-header-inner">${brand}<ul class="mw-header-items"><li>Rechercher un trajet</li><li>Mes billets</li><li>Aide</li><li><span class="mw-account">Se connecter</span></li></ul></div></header>`);
 main.insertAdjacentHTML('afterend',`<footer class="mw-footer"><div class="mw-wrap"><div class="mw-footer-grid"><div>${brand}</div><div><h2>Voyager avec MoveWise</h2><ul><li>Billets de train</li><li>Billets de bus</li><li>Trajets avec correspondance</li></ul></div><div><h2>Vos réservations</h2><ul><li>Mes billets</li><li>Options de voyage</li><li>Informations voyageurs</li></ul></div><div><h2>À propos</h2><ul><li>Découvrir MoveWise</li><li>Aide et questions fréquentes</li></ul></div></div><div class="mw-footer-bottom">MoveWise · Prototype</div></div></footer>`);
 document.querySelectorAll('.mw-logo').forEach(img=>img.addEventListener('error',()=>{img.replaceWith(Object.assign(document.createElement('strong'),{textContent:'MoveWise'}))}));
 const row=(label,n,cls='')=>`<div class="row ${cls}"><span>${label}</span><span>${money(n)}</span></div>`;
