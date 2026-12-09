@@ -5,6 +5,13 @@
   stylesheet.rel = 'stylesheet';
   stylesheet.href = new URL('recap-layout.css', document.currentScript.src).href;
   document.head.append(stylesheet);
+  const layout = document.createElement('style');
+  layout.textContent = `.recap-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:24px 0; }
+.recap-heading h1 { margin:0; }
+.recap-heading .mw-back { margin-inline-start:auto; white-space:nowrap; }
+.recap .traveler-band dl { text-align:center; }
+@media (min-width:1200px) { .recap.recap-two-columns .traveler-band dl { grid-template-columns:repeat(4,minmax(0,1fr)); } }`;
+  document.head.append(layout);
   function completeRecap() {
     const recap = document.querySelector('#main .recap');
     const price = recap?.querySelector(':scope > [aria-label="Détail du prix"]');
@@ -22,6 +29,7 @@
         continue;
       }
       group = null;
+      if (label?.textContent === 'Frais de réservation') label.textContent = 'Frais de service';
       const match = label?.textContent.match(/^Billet (train|bus) · /);
       if (!match) continue;
       group = document.createElement('section');
@@ -37,12 +45,30 @@
     const traveler = wrapper?.querySelector(':scope > .card');
     if (!traveler) return;
     const journey = recap.querySelector('.journey-summary');
+    const [train, bus] = journey.querySelectorAll('.journey-leg h3');
+    train.textContent = 'Train · SNCF · 3 h 25';
+    bus.textContent = 'Bus · FlixBus · 1 h 15';
+    for (const field of traveler.querySelectorAll('dt')) {
+      if (field.textContent === 'Nom' && field.nextElementSibling) field.nextElementSibling.textContent = 'Montaigne';
+    }
     traveler.classList.replace('card', 'traveler-band');
     wrapper.classList.add('journey-column');
     recap.prepend(traveler);
     price.after(wrapper);
     wrapper.prepend(journey);
     recap.classList.add('recap-two-columns');
+    const back = actions.querySelector('a[href="billet-bus.html"]');
+    const h1 = document.querySelector('#main > h1');
+    if (back && h1) {
+      const wasFocused = document.activeElement === h1;
+      const bar = document.createElement('div');
+      bar.className = 'recap-heading';
+      h1.before(bar);
+      back.textContent = '← Retour';
+      back.setAttribute('aria-label', 'Retour au billet bus');
+      bar.append(h1, back);
+      if (wasFocused) h1.focus({preventScroll:true});
+    }
   }
   completeRecap();
   addEventListener('pageshow', event => { if (event.persisted) completeRecap(); });
