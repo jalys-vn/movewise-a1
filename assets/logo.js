@@ -11,4 +11,14 @@
   css.rel = 'stylesheet';
   css.href = new URL('navigation.css', base).href;
   document.head.append(css);
+  const desktop = document.createElement('link');
+  desktop.rel = 'stylesheet';
+  desktop.href = new URL('desktop.css', base).href;
+  document.head.append(desktop);
+  function orderBusOptions() {
+    const bag = document.querySelector('body[data-step="1"] input[data-option="bagage"]')?.closest('label');
+    if (bag) bag.parentElement.append(bag);
+  }
+  orderBusOptions();
+  addEventListener('pageshow', event => { if (event.persisted) orderBusOptions(); });
 })();
