@@ -13,10 +13,12 @@ body[data-step='2'] main .recap.recap-two-columns { grid-template-columns: minma
 .recap .fare-group:has(.indent) > .row.base-price { row-gap: 2px; }
 .recap .fare-group .indent > :first-child::before { content: '·\00a0'; font-weight: 700; }
 .recap .fare-group .indent > :last-child::before { content: '+\00a0'; }
+body[data-step='2'] .recap .price-summary span.mw-pill { display: inline-flex; align-items: center; justify-content: center; justify-self: end; box-sizing: border-box; width: 6rem; min-width: 6rem; height: 1.75rem; padding: 0 10px; border-radius: 999px; background: #dbece0; color: #164a31; font-size: 1rem; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (min-width: 1200px) {
   body[data-step='2'] main .recap.recap-two-columns { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .recap .traveler-band { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 24px; padding-inline: 24px; }
-  .recap .traveler-band h2 { flex-direction: column; justify-content: center; gap: 6px; margin: 0; text-align: center; }
-  .recap .traveler-band dl { border-inline-start: 1px solid #dce5dc; padding-inline-start: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .recap .traveler-band { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; column-gap: 24px; padding-inline: 24px; }
+  .recap .traveler-band h2 { flex-direction: column; justify-content: center; align-items: center; align-self: center; justify-self: center; width: max-content; gap: 6px; margin: 0; text-align: center; }
+  .recap .traveler-band h2 span { display: block; text-align: center; }
+  .recap .traveler-band dl { align-content: center; border-inline-start: 1px solid #dce5dc; padding-inline-start: 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .recap .traveler-band dl > :last-child { grid-column: auto; }
 }

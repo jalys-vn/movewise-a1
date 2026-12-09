@@ -3,7 +3,7 @@
   const template = document.getElementById('journey-summary');
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
-  stylesheet.href = new URL('recap-layout.css', document.currentScript.src).href;
+  stylesheet.href = new URL('recap-layout.css', document.currentScript.src).href + '?v=5';
   document.head.append(stylesheet);
   const layout = document.createElement('style');
   layout.textContent = `.recap-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:24px 0; }
@@ -56,6 +56,9 @@
       line.lastElementChild.textContent = eur.format(base);
       head.after(line);
       head.lastElementChild.textContent = eur.format(total);
+    }
+    for (const amountCell of price.querySelectorAll(':scope > .fare-group > .row:first-child > span:last-child, :scope > .row > span:last-child')) {
+      amountCell.classList.add('mw-pill');
     }
     const actions = recap.querySelector('.actions');
     const wrapper = actions?.parentElement;
