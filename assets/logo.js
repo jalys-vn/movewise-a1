@@ -29,7 +29,7 @@
       const img = document.createElement('img');
       img.className = 'mw-carrier';
       img.alt = step === '0' ? 'SNCF' : 'FlixBus';
-      img.src = new URL(step === '0' ? 'sncf.png' : 'flixbus.png', base).href;
+      img.src = new URL(step === '0' ? 'sncf.svg' : 'flixbus.svg', base).href;
       eyebrow.after(img);
     }
     const meta = document.querySelector('main .trip .muted');
