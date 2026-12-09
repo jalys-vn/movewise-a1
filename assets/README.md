@@ -1,1 +1,1 @@
-Déposer ici le fichier JPEG du logo sous le nom exact `movewise-logo.jpg`.
+Le fichier `image-removebg.png` est le logo MoveWise utilisé dans l’en-tête et le pied de page des trois écrans.
