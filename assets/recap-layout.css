@@ -7,8 +7,9 @@ body[data-step='2'] main .recap.recap-two-columns { grid-template-columns: minma
 .recap .price-summary > h2:first-child { margin-block-end: 12px; }
 .recap .price-summary > .total { margin-block-end: 12px; }
 .recap .journey-column .actions { margin-top: 12px; }
-.recap .fare-group:has(.indent) > .row:first-child::after { content: 'Options'; grid-column: 1 / -1; color: #506158; font-size: .8rem; font-weight: 650; }
-.recap .fare-group:has(.indent) > .row:first-child { row-gap: 2px; }
+.recap .fare-group > .base-price { color: #405349; font-size: .9rem; }
+.recap .fare-group:has(.indent) > .row.base-price::after { content: 'Options'; grid-column: 1 / -1; color: #506158; font-size: .8rem; font-weight: 650; }
+.recap .fare-group:has(.indent) > .row.base-price { row-gap: 2px; }
 .recap .fare-group .indent > :first-child::before { content: '·\00a0'; font-weight: 700; }
 .recap .fare-group .indent > :last-child::before { content: '+\00a0'; }
 @media (min-width: 1200px) {

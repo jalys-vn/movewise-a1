@@ -40,6 +40,21 @@
       label.replaceWith(heading);
       group.append(row);
     }
+    const eur = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' });
+    const amount = node => Number(node.textContent.replace(/[^\d,]/g, '').replace(',', '.'));
+    for (const fare of price.querySelectorAll('.fare-group')) {
+      const options = fare.querySelectorAll('.indent');
+      const head = fare.firstElementChild;
+      if (!options.length || !head) continue;
+      const base = amount(head.lastElementChild);
+      const total = base + [...options].reduce((sum, option) => sum + amount(option.lastElementChild), 0);
+      const line = document.createElement('div');
+      line.className = 'row base-price';
+      line.innerHTML = '<span>Prix du billet</span><span></span>';
+      line.lastElementChild.textContent = eur.format(base);
+      head.after(line);
+      head.lastElementChild.textContent = eur.format(total);
+    }
     const actions = recap.querySelector('.actions');
     const wrapper = actions?.parentElement;
     const traveler = wrapper?.querySelector(':scope > .card');
