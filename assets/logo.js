@@ -10,18 +10,45 @@
     headerLogo.before(brand);
     brand.append(headerLogo, 'Prototype');
   }
+  const account = document.querySelector('.mw-account');
+  if (account) account.innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>Mon Espace';
   const footer = document.querySelector('.mw-footer');
   footer?.querySelector('.mw-footer-grid > div:first-child > p')?.remove();
   footer?.querySelector('.mw-footer-bottom')?.remove();
-  const css = document.createElement('link');
-  css.rel = 'stylesheet';
-  css.href = new URL('navigation.css', base).href;
-  document.head.append(css);
-  const desktop = document.createElement('link');
-  desktop.rel = 'stylesheet';
-  desktop.href = new URL('desktop.css', base).href;
-  document.head.append(desktop);
-  function orderBusOptions() {
+  for (const file of ['navigation.css', 'desktop.css', 'polish.css']) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = new URL(file, base).href;
+    document.head.append(link);
+  }
+  function updateTickets() {
+    const step = document.body.dataset.step;
+    if (step !== '0' && step !== '1') return;
+    const eyebrow = document.querySelector('main .grid .card .eyebrow');
+    if (eyebrow && !eyebrow.nextElementSibling?.classList.contains('mw-carrier')) {
+      const img = document.createElement('img');
+      img.className = 'mw-carrier';
+      img.alt = step === '0' ? 'SNCF' : 'FlixBus';
+      img.src = new URL(step === '0' ? 'sncf.png' : 'flixbus.png', base).href;
+      eyebrow.after(img);
+    }
+    const meta = document.querySelector('main .trip .muted');
+    if (meta && !meta.classList.contains('mw-trip-meta')) {
+      const items = meta.textContent.split(' · ').map(text => {
+        const item = document.createElement('span');
+        item.textContent = text;
+        return item;
+      });
+      meta.classList.add('mw-trip-meta');
+      meta.replaceChildren(...items);
+    }
+    if (step === '0') {
+      const next = document.querySelector('main .actions a.cta');
+      if (next) {
+        next.textContent = 'Continuer →';
+        next.setAttribute('aria-label', 'Continuer vers le billet bus');
+      }
+    }
     const bag = document.querySelector('body[data-step="1"] input[data-option="bagage"]')?.closest('label');
     if (bag) bag.parentElement.append(bag);
   }
@@ -47,8 +74,7 @@
       }
     }
   }
-  orderBusOptions();
-  updateRecap();
-  simplifyStepLabels();
-  addEventListener('pageshow', event => { if (event.persisted) { orderBusOptions(); updateRecap(); simplifyStepLabels(); } });
+  function refresh() { updateTickets(); updateRecap(); simplifyStepLabels(); }
+  refresh();
+  addEventListener('pageshow', event => { if (event.persisted) refresh(); });
 })();
