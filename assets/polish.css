@@ -8,6 +8,7 @@ main .grid .eyebrow:has(+ .mw-carrier) { padding-inline-end: 66px; anchor-name: 
 }
 main .grid .row:has(.mw-price-note) { align-items: baseline; }
 main .grid .mw-price-note { display: block; margin-top: 2px; color: #506158; font-size: .8rem; font-weight: 400; }
+body:is([data-step='0'], [data-step='1']) main .grid .card:first-child .row:not(.option) > span:last-child { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; width: 6rem; min-width: 6rem; height: 1.75rem; padding: 0 10px; border-radius: 999px; background: #dbece0; color: #164a31; font-size: 1rem; font-weight: 700; line-height: 1; white-space: nowrap; font-variant-numeric: tabular-nums; }
 main .grid .mw-date-line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 main .grid .mw-date-line > span:last-child { color: #183229; font-weight: 650; white-space: nowrap; }
 main .trip .mw-trip-meta { display: flex; flex-wrap: wrap; column-gap: 18px; row-gap: 2px; font-size: .9rem; }
