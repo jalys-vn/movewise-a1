@@ -39,7 +39,16 @@
       column.append(traveler, actions);
     }
   }
+  function simplifyStepLabels() {
+    for (const item of document.querySelectorAll('main nav[aria-label="Étapes de réservation"] ol > li')) {
+      const label = item.querySelector('a, span') || item;
+      for (const node of label.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE) node.data = node.data.replace(/^[123]\.\s+/, '');
+      }
+    }
+  }
   orderBusOptions();
   updateRecap();
-  addEventListener('pageshow', event => { if (event.persisted) { orderBusOptions(); updateRecap(); } });
+  simplifyStepLabels();
+  addEventListener('pageshow', event => { if (event.persisted) { orderBusOptions(); updateRecap(); simplifyStepLabels(); } });
 })();
