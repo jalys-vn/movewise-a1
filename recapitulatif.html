@@ -1,1 +1,36 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Récapitulatif · MoveWise</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script><script defer src="assets/logo.js"></script><body data-step="2"><main id="main"></main></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Récapitulatif · MoveWise</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/recapitulatif.css">
+  <script defer src="app.js"></script>
+  <script defer src="assets/logo.js"></script>
+  <script defer src="assets/recapitulatif.js"></script>
+</head>
+<body data-step="2">
+  <main id="main"></main>
+  <template id="journey-summary">
+    <section class="card journey-summary" aria-labelledby="journey-title">
+      <h2 id="journey-title">Votre voyage</h2>
+      <p class="journey-route"><strong>Bordeaux Saint-Jean → Pornic</strong></p>
+      <p class="journey-meta muted">Jeudi 17 décembre 2026<br>5 h 15 · 1 correspondance<br>Aller simple · 1 voyageur</p>
+      <ol class="journey-timeline">
+        <li class="journey-leg">
+          <h3>Train · 3 h 25</h3>
+          <p><time datetime="09:10">09 h 10</time><strong>Bordeaux Saint-Jean</strong></p>
+          <p><time datetime="12:35">12 h 35</time><strong>Nantes</strong></p>
+        </li>
+        <li class="journey-transfer">Correspondance à Nantes · 35 min</li>
+        <li class="journey-leg">
+          <h3>Bus · 1 h 15</h3>
+          <p><time datetime="13:10">13 h 10</time><strong>Nantes</strong></p>
+          <p><time datetime="14:25">14 h 25</time><strong>Pornic</strong></p>
+        </li>
+      </ol>
+    </section>
+  </template>
+</body>
+</html>

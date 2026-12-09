@@ -1,0 +1,19 @@
+body[data-step='2'] main > .trip { display: none; }
+body[data-step='2'] main .recap { display: grid; gap: 16px; }
+body[data-step='2'] main .recap > .card { margin-bottom: 0; }
+body[data-step='2'] .recap .price-summary .row { padding-block: 8px; gap: 8px; }
+body[data-step='2'] .recap .price-summary .total { flex-wrap: wrap; margin-bottom: 8px; }
+.journey-route, .journey-meta { margin: 0 0 8px; }
+.journey-timeline { margin: 14px 0 0; padding: 0; list-style: none; }
+.journey-leg { position: relative; border-inline-start: 2px solid #487459; padding-inline-start: 12px; }
+.journey-leg::before, .journey-leg::after { content: ''; position: absolute; inset-inline-start: -6px; width: 10px; height: 10px; border: 2px solid #487459; border-radius: 50%; background: white; }
+.journey-leg::before { top: 0; }
+.journey-leg::after { bottom: 0; }
+.journey-leg h3 { margin: 0 0 4px; font-size: .9rem; color: #365344; }
+.journey-leg p { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); gap: 6px; margin: 3px 0; font-size: .9rem; }
+.journey-leg time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.journey-transfer { margin: 10px 0; font-size: .875rem; color: #506158; }
+@media (min-width: 1200px) {
+  body[data-step='2'] main .recap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; }
+  body[data-step='2'] main .recap .card { padding: 18px; }
+}
