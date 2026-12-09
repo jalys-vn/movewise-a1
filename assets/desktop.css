@@ -21,10 +21,11 @@ body > .mw-footer > .mw-wrap { width: 100%; margin-block: auto; }
   }
 }
 @media (min-width: 1024px) {
-  .mw-footer .mw-footer-grid { grid-template-columns: 120px repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; padding-block: 9px; }
+  .mw-footer .mw-footer-grid { grid-template-columns: 120px repeat(3, minmax(0, 1fr)); gap: 20px; padding-block: 9px; align-items: start; }
   .mw-footer .mw-logo { width: 84px; height: 52px; }
   .mw-footer h2 { margin: 0 0 3px; }
   .mw-footer li { line-height: 1.35; }
   .mw-footer li + li { margin-top: 2px; }
   .mw-footer .mw-footer-bottom { padding-block: 5px; }
 }
+body[data-step='2'] > .mw-footer > .mw-wrap { padding-block: 16px; }
