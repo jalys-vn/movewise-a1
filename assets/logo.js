@@ -19,7 +19,7 @@
   for (const file of ['navigation.css', 'desktop.css', 'polish.css']) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL(file, base).href + '?v=7';
+    link.href = new URL(file, base).href + '?v=8';
     document.head.append(link);
   }
   function updateTickets() {
@@ -37,7 +37,7 @@
     if (priceRow && !priceRow.querySelector('.mw-price-note')) {
       const note = document.createElement('small');
       note.className = 'mw-price-note';
-      note.innerHTML = infoIcon + '<span>(frais de service inclus)</span>';
+      note.innerHTML = infoIcon + '<span>Frais de service inclus</span>';
       priceRow.firstElementChild.append(note);
     }
     const meta = document.querySelector('main .trip .muted');
