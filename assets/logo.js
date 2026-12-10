@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const base = document.currentScript.src;
+  const infoIcon = '<svg class="mw-info-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
   const logoUrl = new URL('image-removebg.png', base).href;
   for (const image of document.querySelectorAll('header .mw-logo, footer .mw-logo')) image.src = logoUrl;
   const headerLogo = document.querySelector('.mw-header .mw-logo');
@@ -18,7 +19,7 @@
   for (const file of ['navigation.css', 'desktop.css', 'polish.css']) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL(file, base).href + '?v=6';
+    link.href = new URL(file, base).href + '?v=7';
     document.head.append(link);
   }
   function updateTickets() {
@@ -36,7 +37,7 @@
     if (priceRow && !priceRow.querySelector('.mw-price-note')) {
       const note = document.createElement('small');
       note.className = 'mw-price-note';
-      note.textContent = '(frais de service inclus)';
+      note.innerHTML = infoIcon + '<span>(frais de service inclus)</span>';
       priceRow.firstElementChild.append(note);
     }
     const meta = document.querySelector('main .trip .muted');

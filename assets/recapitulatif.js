@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const template = document.getElementById('journey-summary');
+  const infoIcon = '<svg class="mw-info-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5.5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = new URL('recap-layout.css', document.currentScript.src).href + '?v=5';
@@ -31,7 +32,11 @@
         continue;
       }
       group = null;
-      if (label?.textContent === 'Frais de réservation') label.textContent = 'Frais de service';
+      if (label?.textContent === 'Frais de réservation') {
+        label.textContent = 'Frais de service';
+        label.classList.add('mw-fee-label');
+        label.insertAdjacentHTML('afterbegin', infoIcon);
+      }
       const match = label?.textContent.match(/^Billet (train|bus) · /);
       if (!match) continue;
       group = document.createElement('section');
