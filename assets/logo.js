@@ -36,7 +36,7 @@
     if (priceRow && !priceRow.querySelector('.mw-price-note')) {
       const note = document.createElement('small');
       note.className = 'mw-price-note';
-      note.textContent = '(frais de service non inclus)';
+      note.textContent = '(frais de service inclus)';
       priceRow.firstElementChild.append(note);
     }
     const meta = document.querySelector('main .trip .muted');
