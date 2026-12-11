@@ -19,7 +19,7 @@
   for (const file of ['navigation.css', 'desktop.css', 'polish.css']) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
-    link.href = new URL(file, base).href + '?v=8';
+    link.href = new URL(file, base).href + '?v=9';
     document.head.append(link);
   }
   function updateTickets() {
